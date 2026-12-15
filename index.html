@@ -32,7 +32,7 @@
   "foundingDate": "2004",
   "image": "https://www.preseq.com.mx/assets/fotos/practica-manguera-hidrante.webp",
   "logo": "https://www.preseq.com.mx/assets/preseq-logo-escudo.png",
-  "telephone": "+52-443-320-7106",
+  "telephone": "+52-443-445-0138",
   "address": {"@type":"PostalAddress","streetAddress":"Punhuato No. 86, Col. Lomas de Guayangareo","addressLocality":"Morelia","addressRegion":"Michoacán","postalCode":"58240","addressCountry":"MX"},
   "openingHoursSpecification": [
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},
@@ -57,6 +57,37 @@
 }
 </script>
 <script src="./support.js"></script>
+<style id="preseq-pulido">
+/* Pulido visual: redondeos, transiciones y aparición al desplazar.
+   Solo propiedades que los estilos en línea no definen, para no pelear con ellos. */
+html{scroll-behavior:smooth}
+::selection{background:#CE1B1B;color:#fff}
+*{-webkit-tap-highlight-color:transparent}
+
+/* esquinas */
+button{border-radius:12px}
+a[style*="padding"]{border-radius:12px}
+header a[style*="padding"],nav a[style*="padding"]{border-radius:10px}
+article{border-radius:16px;overflow:hidden}
+div[style*="border:1px solid rgba(255,255,255,.08)"]{border-radius:14px}
+div[style*="linear-gradient(120deg"]{border-radius:16px}
+section>div[style*="max-width"]{border-radius:0}
+div[style*="background:#23282E"],div[style*="background:#1A1E22"],div[style*="background:#14171A"]{border-radius:14px}
+input,select,textarea{border-radius:10px}
+img[style*="object-fit"]{border-radius:0}
+
+/* movimiento */
+a,button,article,input{transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .28s ease,transform .25s ease,filter .2s ease}
+article:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.42)}
+button:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #F2B01E;outline-offset:3px}
+
+/* aparición al desplazar */
+@media (prefers-reduced-motion:no-preference){
+  .pq-rev{opacity:0}
+  .pq-rev.pq-on{opacity:1;transition:opacity .6s ease}
+}
+</style>
 </head>
 <body>
 <x-dc>
@@ -155,7 +186,7 @@
   <aside aria-label="Mi cotización" style="position:fixed;z-index:80;top:0;right:0;bottom:0;width:min(420px,100vw);background:#1A1E22;border-left:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column">
     <div style="display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid rgba(255,255,255,.08)">
       <h2 style="margin:0;font-family:Oswald,sans-serif;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:#F5F6F7">Mi cotización</h2>
-      <button onClick="{{ toggleQuote }}" aria-label="Cerrar" style="background:#23282E;border:1px solid rgba(255,255,255,.08);color:#F5F6F7;font-size:18px;line-height:1;padding:8px 12px;cursor:pointer">×</button>
+      <button onClick="{{ toggleQuote }}" aria-label="Cerrar" style="background:#23282E;border:1px solid rgba(255,255,255,.08);color:#F5F6F7;font-size:18px;line-height:1;padding:9px 14px;cursor:pointer">×</button>
     </div>
     <div style="flex:1 1 auto;overflow:auto;padding:16px 20px">
       <sc-if value="{{ quoteEmpty }}" hint-placeholder-val="{{ true }}">
@@ -199,7 +230,7 @@
 <sc-if value="{{ isInicio }}" hint-placeholder-val="{{ true }}">
 <div>
   <section style="position:relative;background:#14171A;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden">
-    <img src="assets/fotos/practica-extintores-campo.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center" />
+    <img src="assets/fotos/hero-inicio-combinado.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% center" />
     <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,23,26,.96) 0%,rgba(20,23,26,.82) 48%,rgba(35,40,46,.55) 100%)"></div>
     <div style="position:absolute;left:0;bottom:0;width:100%;height:120px;background:#14171A;clip-path:polygon(0 60%,100% 0,100% 100%,0 100%);opacity:.9"></div>
     <div style="position:relative;max-width:1320px;margin:0 auto;padding:clamp(52px,9vw,124px) 16px clamp(70px,9vw,132px)">
@@ -208,35 +239,35 @@
       <p style="margin:10px 0 0;font-family:Oswald,sans-serif;font-weight:500;font-size:clamp(13px,2.4vw,21px);letter-spacing:.22em;text-transform:uppercase;color:#F2B01E">Prevención · Seguridad · Equipamiento</p>
       <p style="margin:26px 0 0;max-width:20ch;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(23px,4.2vw,40px);line-height:1.06;letter-spacing:-.01em;text-transform:uppercase;color:#F5F6F7">Tu seguridad es nuestro porqué</p>
       <div style="margin:26px 0 0;display:flex;flex-direction:column;gap:11px">
-        <p style="margin:0;max-width:56ch;padding-left:clamp(12px,1.6vw,18px);border-left:3px solid #CE1B1B;font-size:clamp(16px,2.1vw,21px);line-height:1.45;color:#F5F6F7">Recarga y mantenimiento de extintores · Equipo contra incendio · Equipo de protección personal</p>
+        <p style="margin:0;max-width:56ch;padding-left:clamp(12px,1.6vw,18px);border-left:3px solid #CE1B1B;font-size:clamp(16px,2.1vw,21px);line-height:1.45;color:#F5F6F7">Proveedor de manera constante y confiable de productos y servicios de calidad, otorgando seguridad a su empresa y familia</p>
         <p style="margin:0 0 0 clamp(14px,2.4vw,34px);max-width:54ch;padding-left:clamp(12px,1.6vw,18px);border-left:3px solid rgba(206,27,27,.62);font-size:clamp(15px,1.85vw,18.5px);line-height:1.45;color:#C6CDD4">Consultoría en protección civil y STPS · Programas internos de protección civil</p>
         <p style="margin:0 0 0 clamp(28px,4.8vw,68px);padding-left:clamp(12px,1.6vw,18px);border-left:3px solid rgba(206,27,27,.38);font-family:Oswald,sans-serif;font-size:clamp(14px,1.7vw,17px);letter-spacing:.1em;text-transform:uppercase;color:#9AA3AD">Capacitación</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:36px">
-        <a href="#/contacto" style="background:linear-gradient(135deg,#CE1B1B,#8E1010);border:1px solid rgba(255,255,255,.12);color:#fff;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.07em;text-transform:uppercase;padding:17px 30px" style-hover="color:#fff;text-decoration:none;filter:brightness(1.12)">Solicitar cotización</a>
-        <a href="#/productos/extintores" style="background:transparent;border:1px solid #F5F6F7;color:#F5F6F7;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.07em;text-transform:uppercase;padding:17px 30px" style-hover="background:#F5F6F7;color:#14171A;text-decoration:none">Ver extintores</a>
+        <a href="#/contacto" style="background:linear-gradient(135deg,#CE1B1B,#8E1010);border:1px solid rgba(255,255,255,.12);color:#fff;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.07em;text-transform:uppercase;padding:19px 34px" style-hover="color:#fff;text-decoration:none;filter:brightness(1.12)">Solicitar cotización</a>
+        <a href="#/productos/extintores" style="background:transparent;border:1px solid #F5F6F7;color:#F5F6F7;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.07em;text-transform:uppercase;padding:19px 34px" style-hover="background:#F5F6F7;color:#14171A;text-decoration:none">Ver extintores</a>
       </div>
     </div>
   </section>
 
   <section aria-label="Credenciales" style="background:#1A1E22;border-bottom:1px solid rgba(255,255,255,.08)">
     <div style="max-width:1320px;margin:0 auto;padding:24px 16px;display:flex;flex-direction:column;gap:16px">
-      <div style="display:flex;flex-wrap:wrap;gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)">
-        <div style="flex:2 1 320px;background:linear-gradient(120deg,rgba(242,176,30,.16),rgba(242,176,30,.04)),#23282E;border-top:3px solid #F2B01E;padding:22px 24px">
+      <div style="display:flex;flex-wrap:wrap;gap:14px">
+        <div style="flex:2 1 340px;background:linear-gradient(120deg,rgba(242,176,30,.16),rgba(242,176,30,.04)),#23282E;border:1px solid rgba(242,176,30,.28);border-top:3px solid #F2B01E;border-radius:16px;padding:26px 28px">
           <p style="margin:0;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#F5F6F7">Empresa dictaminada y verificada desde {{ cumplimientoDesde }}</p>
           <p style="margin:6px 0 0;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(24px,3vw,32px);letter-spacing:.03em;color:#F2B01E;line-height:1.05">NOM-154-SCFI-2005</p>
           <p style="margin:8px 0 0;font-family:Oswald,sans-serif;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:#F5F6F7">Venta, recarga y mantenimiento de extintores</p>
         </div>
         <sc-for list="{{ creds }}" as="c" hint-placeholder-count="5">
-          <div style="flex:1 1 200px;background:#1A1E22;padding:22px 20px;border-top:3px solid transparent">
+          <div style="flex:1 1 232px;background:#1A1E22;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:24px 22px">
             <p style="margin:0;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#F5F6F7;line-height:1.25">{{ c.t }}</p>
             <p style="margin:7px 0 0;font-size:14px;line-height:1.5;color:#9AA3AD">{{ c.d }}</p>
           </div>
         </sc-for>
       </div>
-      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px">
+      <ul style="list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px">
         <sc-for list="{{ servLista }}" as="s" hint-placeholder-count="12">
-          <li style="display:flex;align-items:center;gap:9px;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:#C6CDD4"><span aria-hidden="true" style="width:7px;height:7px;background:#CE1B1B;display:block"></span>{{ s }}</li>
+          <li style="display:flex;align-items:center;gap:10px;background:#1A1E22;border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:9px 16px 9px 13px;font-family:Oswald,sans-serif;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;color:#C6CDD4"><span aria-hidden="true" style="width:7px;height:7px;border-radius:999px;background:#CE1B1B;display:block;flex:0 0 auto"></span>{{ s }}</li>
         </sc-for>
       </ul>
       <sc-if value="{{ pend }}" hint-placeholder-val="{{ true }}">
@@ -249,7 +280,7 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,80px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,104px) 16px">
     <p style="margin:0 0 20px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">01 · Qué necesita</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
       <sc-for list="{{ accesos }}" as="a" hint-placeholder-count="3">
@@ -266,7 +297,7 @@
   </section>
 
   <section style="background:#1A1E22;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,80px) 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:44px;align-items:start">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,104px) 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:44px;align-items:start">
       <div>
         <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">02 · Autodiagnóstico</p>
         <h2 style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(28px,4vw,44px);line-height:1.04;letter-spacing:-.01em;text-transform:uppercase;color:#F5F6F7">¿Su empresa cumple?</h2>
@@ -284,7 +315,7 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,72px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,96px) 16px">
     <div style="position:relative;background:#23282E;border:1px solid rgba(242,176,30,.35);overflow:hidden">
       <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(115deg,rgba(206,27,27,.18) 0%,rgba(35,40,46,0) 55%)"></div>
       <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;padding:clamp(26px,4vw,48px);align-items:center">
@@ -293,8 +324,8 @@
           <h2 style="margin:0;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(26px,4vw,42px);line-height:1.05;text-transform:uppercase;color:#F5F6F7">Extintores para baterías de litio · F-500</h2>
           <p style="margin:16px 0 0;font-size:17px;line-height:1.6;color:#C6CDD4;max-width:52ch">Vehículos eléctricos, montacargas eléctricos y salas de baterías. El agente F-500 encapsula y enfría la reacción térmica de las celdas.</p>
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
-            <button onClick="{{ goLitio }}" style="background:linear-gradient(135deg,#CE1B1B,#8E1010);border:1px solid rgba(255,255,255,.12);color:#fff;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.07em;text-transform:uppercase;padding:16px 24px;cursor:pointer" style-hover="filter:brightness(1.12)">Ver extintor F-500</button>
-            <a href="{{ waLitio }}" target="_blank" rel="noopener" style="border:1px solid #F5F6F7;color:#F5F6F7;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.07em;text-transform:uppercase;padding:16px 24px" style-hover="background:#F5F6F7;color:#14171A;text-decoration:none">Preguntar por WhatsApp</a>
+            <button onClick="{{ goLitio }}" style="background:linear-gradient(135deg,#CE1B1B,#8E1010);border:1px solid rgba(255,255,255,.12);color:#fff;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.07em;text-transform:uppercase;padding:18px 30px;cursor:pointer" style-hover="filter:brightness(1.12)">Ver extintor F-500</button>
+            <a href="{{ waLitio }}" target="_blank" rel="noopener" style="border:1px solid #F5F6F7;color:#F5F6F7;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.07em;text-transform:uppercase;padding:18px 30px" style-hover="background:#F5F6F7;color:#14171A;text-decoration:none">Preguntar por WhatsApp</a>
           </div>
         </div>
         <img src="assets/fotos/f500-extintor-y-galon.webp" alt="Brigadista de PRESEQ aplicando fuego controlado en una práctica de campo" style="display:block;width:100%;height:100%;min-height:230px;max-height:420px;object-fit:cover;border:1px solid rgba(255,255,255,.08)" />
@@ -322,7 +353,7 @@
   </section>
 
   <section aria-label="Cobertura" style="background:#1A1E22;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,80px) 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;align-items:center">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,104px) 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;align-items:center">
       <div>
         <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">04 · Cobertura</p>
         <h2 style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.01em;text-transform:uppercase;color:#F5F6F7">Ocho estados desde Morelia</h2>
@@ -339,7 +370,7 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,72px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,96px) 16px">
     <h2 style="margin:0 0 6px;font-family:Oswald,sans-serif;font-weight:500;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#9AA3AD">Marcas que distribuimos</h2>
     <p style="margin:0 0 22px;font-size:14px;color:#7E868F">Equipo original de fabricantes certificados, con respaldo de garantía y refacciones.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(108px,26vw,156px),1fr));gap:10px">
@@ -360,17 +391,17 @@
 <sc-if value="{{ isConsPC }}" hint-placeholder-val="{{ false }}">
 <div>
   <section style="background:linear-gradient(90deg,rgba(26,30,34,.97) 0%,rgba(26,30,34,.88) 50%,rgba(26,30,34,.55) 100%),url(assets/fotos/hero-consultoria-pc.webp) center 40%/cover no-repeat,#1A1E22;border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,84px) 16px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(56px,7.5vw,112px) 16px">
       <p style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F2B01E">Consultoría</p>
       <h1 style="margin:0;max-width:20ch;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(32px,5.4vw,58px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase;color:#F5F6F7">Consultoría en Protección Civil</h1>
       <p style="margin:18px 0 0;max-width:64ch;font-size:17px;line-height:1.6;color:#C6CDD4">Programas internos, programas especiales, estudios de riesgo y estudios HAZOP, con levantamiento en sitio y entregable listo para presentar ante la autoridad.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
-        <a href="{{ waConsultoriaPC }}" target="_blank" rel="noopener" style="background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:16px 24px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Solicitar Programa Interno</a>
+        <a href="{{ waConsultoriaPC }}" target="_blank" rel="noopener" style="background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:18px 30px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Solicitar Programa Interno</a>
       </div>
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(32px,4.5vw,52px) 16px 0">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px 0">
     <div style="background:#23282E;border:1px solid rgba(206,27,27,.45);border-top:4px solid #CE1B1B;padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;align-items:start">
       <div>
         <p style="margin:0 0 14px;display:inline-block;background:rgba(206,27,27,.18);border:1px solid rgba(206,27,27,.6);color:#FF9A9A;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px">El punto de partida</p>
@@ -384,7 +415,7 @@
           <p style="margin:18px 0 0;font-size:12px;color:#F2B01E;font-family:Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase">Por confirmar: si el levantamiento inicial es cortesía o tiene costo</p>
         </sc-if>
       </div>
-      <div style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;flex-direction:column;gap:22px">
         <div>
           <p style="margin:0 0 10px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9AA3AD">Para quién</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -405,11 +436,11 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(32px,4.5vw,52px) 16px 0">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px 0">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">01 · Programas y estudios</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)">
       <sc-for list="{{ serviciosPC }}" as="s" hint-placeholder-count="3">
-        <div style="background:#23282E;padding:26px 22px">
+        <div style="background:#23282E;padding:30px 26px">
           <h3 style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:19px;letter-spacing:.03em;text-transform:uppercase;color:#F5F6F7;line-height:1.2">{{ s.name }}</h3>
           <p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:#9AA3AD">{{ s.desc }}</p>
         </div>
@@ -433,11 +464,11 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(32px,4.5vw,52px) 16px clamp(40px,6vw,72px)">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px clamp(52px,7vw,92px)">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">03 · Proceso</p>
     <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)">
       <sc-for list="{{ pasosConsultoria }}" as="p" hint-placeholder-count="4">
-        <li style="background:#23282E;padding:26px 22px">
+        <li style="background:#23282E;padding:30px 26px">
           <p style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:34px;line-height:1;color:#CE1B1B">{{ p.n }}</p>
           <p style="margin:14px 0 0;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:#F5F6F7">{{ p.title }}</p>
           <p style="margin:8px 0 0;font-size:14.5px;line-height:1.55;color:#9AA3AD">{{ p.desc }}</p>
@@ -473,11 +504,11 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(32px,4.5vw,52px) 16px 0">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px 0">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">01 · Servicios</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)">
       <sc-for list="{{ serviciosSTPS }}" as="s" hint-placeholder-count="3">
-        <div style="background:#23282E;padding:26px 22px;display:flex;flex-direction:column;gap:10px">
+        <div style="background:#23282E;padding:30px 26px;display:flex;flex-direction:column;gap:10px">
           <h3 style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:19px;letter-spacing:.03em;text-transform:uppercase;color:#F5F6F7;line-height:1.2">{{ s.name }}</h3>
           <p style="margin:0;font-size:15px;line-height:1.55;color:#9AA3AD">{{ s.desc }}</p>
           <sc-if value="{{ s.link }}" hint-placeholder-val="{{ false }}">
@@ -488,7 +519,7 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(32px,4.5vw,52px) 16px 0">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px 0">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">02 · Normas que atendemos</p>
     <p style="margin:0 0 18px;font-size:16px;color:#9AA3AD;max-width:62ch">Cada norma tiene su ficha: qué exige, a quién aplica, qué curso la cubre y qué producto se necesita.</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -498,11 +529,11 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(32px,4.5vw,52px) 16px clamp(40px,6vw,72px)">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px clamp(52px,7vw,92px)">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">03 · Proceso</p>
     <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)">
       <sc-for list="{{ pasosSTPS }}" as="p" hint-placeholder-count="4">
-        <li style="background:#23282E;padding:26px 22px">
+        <li style="background:#23282E;padding:30px 26px">
           <p style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:34px;line-height:1;color:#CE1B1B">{{ p.n }}</p>
           <p style="margin:14px 0 0;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:#F5F6F7">{{ p.title }}</p>
           <p style="margin:8px 0 0;font-size:14.5px;line-height:1.55;color:#9AA3AD">{{ p.desc }}</p>
@@ -515,19 +546,19 @@
 <sc-if value="{{ isCapac }}" hint-placeholder-val="{{ false }}">
 <div>
   <section style="background:linear-gradient(90deg,rgba(26,30,34,.97) 0%,rgba(26,30,34,.88) 50%,rgba(26,30,34,.55) 100%),url(assets/fotos/practica-brigada-equipamiento.webp) center 40%/cover no-repeat,#1A1E22;border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,84px) 16px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(56px,7.5vw,112px) 16px">
       <p style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F2B01E">Formación</p>
       <h1 style="margin:0;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(32px,5.4vw,58px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase;color:#F5F6F7">Capacitaciones</h1>
       <p style="margin:18px 0 0;max-width:62ch;font-size:17px;line-height:1.6;color:#C6CDD4">Cursos de Protección Civil para brigadas y capacitación normativa de la STPS, en sus instalaciones o en aula.</p>
-      <a href="{{ waCapacitacion }}" target="_blank" rel="noopener" style="display:inline-block;margin-top:26px;background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:16px 24px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Agendar capacitación</a>
+      <a href="{{ waCapacitacion }}" target="_blank" rel="noopener" style="display:inline-block;margin-top:26px;background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:18px 30px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Agendar capacitación</a>
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,60px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,86px) 16px">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">01 · Protección Civil</p>
     <h2 style="margin:0 0 8px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,38px);text-transform:uppercase;color:#F5F6F7">Siete cursos para su brigada</h2>
     <p style="margin:0 0 26px;font-size:16px;color:#9AA3AD;max-width:58ch">Con práctica en sitio y enfoque en el riesgo real de su inmueble.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px">
       <sc-for list="{{ cursosPC }}" as="c" hint-placeholder-count="7">
         <article style="background:#23282E;border:1px solid rgba(255,255,255,.08);padding:24px;display:flex;flex-direction:column;gap:12px">
           <h3 style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:.03em;text-transform:uppercase;color:#F5F6F7;line-height:1.2">{{ c.name }}</h3>
@@ -554,7 +585,7 @@
   </section>
 
   <section style="background:#1A1E22;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,60px) 16px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,86px) 16px">
       <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">02 · Cumplimiento STPS</p>
       <h2 style="margin:0 0 8px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,38px);text-transform:uppercase;color:#F5F6F7">Once normas, cada una con su ficha</h2>
       <p style="margin:0 0 26px;font-size:16px;color:#9AA3AD;max-width:62ch">Cada ficha responde qué exige la norma, a quién aplica, qué curso la cubre y qué producto necesita para cumplirla.</p>
@@ -577,7 +608,7 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,64px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,90px) 16px">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">03 · Por giro</p>
     <h2 style="margin:0 0 8px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,38px);text-transform:uppercase;color:#F5F6F7">¿Qué norma le aplica?</h2>
     <p style="margin:0 0 26px;font-size:16px;color:#9AA3AD">Referencia orientativa. El alcance final se define en el levantamiento.</p>
@@ -608,7 +639,7 @@
 <sc-if value="{{ isNorma }}" hint-placeholder-val="{{ false }}">
 <div>
   <section style="background:#1A1E22;border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(32px,4.5vw,56px) 16px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px">
       <a href="#/capacitaciones" style="display:inline-block;border:1px solid rgba(255,255,255,.14);color:#C6CDD4;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;margin-bottom:22px" style-hover="color:#fff;border:1px solid #CE1B1B;text-decoration:none">← Todas las normas</a>
       <p style="margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(22px,3.4vw,34px);letter-spacing:.05em;color:#F2B01E">{{ activeNom.full }}</p>
       <h1 style="margin:0;max-width:24ch;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(28px,4.6vw,50px);line-height:1.04;letter-spacing:-.01em;text-transform:uppercase;color:#F5F6F7">{{ activeNom.titulo }}</h1>
@@ -618,7 +649,7 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(32px,4.5vw,56px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)">
       <div style="background:#23282E;padding:clamp(22px,3vw,34px)">
         <h2 style="margin:0 0 12px;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#CE1B1B">Qué exige</h2>
@@ -654,27 +685,18 @@
 <sc-if value="{{ isExt }}" hint-placeholder-val="{{ false }}">
 <div>
   <section style="background:linear-gradient(90deg,rgba(26,30,34,.97) 0%,rgba(26,30,34,.88) 50%,rgba(26,30,34,.5) 100%),url(assets/fotos/hero-extintores.webp) center/cover no-repeat,#1A1E22;border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,84px) 16px">
-      <p style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F2B01E">Productos y servicios</p>
-      <h1 style="margin:0;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(32px,5.4vw,58px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase;color:#F5F6F7">Extintores y recargas</h1>
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(56px,7.5vw,112px) 16px">
+      <p style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F2B01E">Productos</p>
+      <h1 style="margin:0;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(32px,5.4vw,58px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase;color:#F5F6F7">Extintores nuevos</h1>
       <p style="margin:18px 0 0;max-width:62ch;font-size:17px;line-height:1.6;color:#C6CDD4">Ocho agentes extinguidores, organizados por tipo de fuego y aplicación. Todos se entregan con carga inicial y etiqueta de servicio.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
-        <a href="{{ waExtintores }}" target="_blank" rel="noopener" style="background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:16px 24px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Cotizar por WhatsApp</a>
+        <a href="{{ waExtintores }}" target="_blank" rel="noopener" style="background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:18px 30px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Cotizar por WhatsApp</a>
       </div>
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(24px,3.5vw,36px) 16px 0">
-    <a href="#/productos/extintores/recargas-y-mantenimiento" style="display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,rgba(242,176,30,.16),rgba(242,176,30,.04)),#23282E;border:1px solid rgba(242,176,30,.5);padding:20px 24px" style-hover="border:1px solid #F2B01E;text-decoration:none">
-      <span>
-        <span style="display:block;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#F2B01E">¿Ya tiene extintores?</span>
-        <span style="display:block;margin-top:6px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(19px,2.6vw,26px);text-transform:uppercase;color:#F5F6F7">Recargas y mantenimiento · verificados NOM-154</span>
-      </span>
-      <span style="font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#F2B01E">Ver servicio →</span>
-    </a>
-  </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(32px,4.5vw,52px) 16px 0">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px 0">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">01 · Por tipo de fuego</p>
     <h2 style="margin:0 0 8px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,38px);text-transform:uppercase;color:#F5F6F7">Elija por lo que se puede quemar</h2>
     <p style="margin:0 0 20px;font-size:16px;color:#9AA3AD;max-width:60ch">Así se decide en planta: primero el tipo de fuego y la aplicación, después la capacidad.</p>
@@ -686,7 +708,7 @@
         </button>
       </sc-for>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px">
       <sc-for list="{{ agentes }}" as="a" hint-placeholder-count="8">
         <article style="background:#23282E;border:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))">
           <sc-if value="{{ a.img }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ a.alt }}" style="min-height:200px;background-color:#2B3138;background-image:{{ a.bg }};background-size:cover;background-position:center"></div></sc-if>
@@ -714,10 +736,10 @@
     <p style="margin:22px 0 0;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#C6CDD4">Otras capacidades bajo pedido</p>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,60px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,86px) 16px">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">02 · Equipos especiales</p>
-    <h2 style="margin:0 0 24px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(24px,3.2vw,34px);text-transform:uppercase;color:#F5F6F7">Automáticos, unidades móviles y refacciones</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px">
+    <h2 style="margin:0 0 24px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(24px,3.2vw,34px);text-transform:uppercase;color:#F5F6F7">Automáticos, unidades móviles y equipos especiales</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px">
       <sc-for list="{{ extExtras }}" as="p" hint-placeholder-count="4">
         <article style="background:#2B3138;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column">
           <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.alt }}" style="height:160px;background-color:#2B3138;background-image:{{ p.bg }};background-size:cover;background-position:center"></div></sc-if>
@@ -745,16 +767,16 @@
 <sc-if value="{{ isRecargas }}" hint-placeholder-val="{{ false }}">
 <div>
   <section style="background:linear-gradient(90deg,rgba(26,30,34,.97) 0%,rgba(26,30,34,.88) 50%,rgba(26,30,34,.55) 100%),url(assets/fotos/centro-capacitacion-extintores.webp) center 60%/cover no-repeat,#1A1E22;border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,84px) 16px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(56px,7.5vw,112px) 16px">
       <a href="#/productos/extintores" style="display:inline-block;border:1px solid rgba(255,255,255,.14);color:#C6CDD4;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;margin-bottom:22px" style-hover="color:#fff;border:1px solid #CE1B1B;text-decoration:none">← Extintores</a>
       <p style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F2B01E">Servicio recurrente</p>
       <h1 style="margin:0;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(32px,5.4vw,58px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase;color:#F5F6F7">Recargas y mantenimiento</h1>
-      <p style="margin:18px 0 0;max-width:62ch;font-size:17px;line-height:1.6;color:#C6CDD4">Taller propio en Morelia. Su extintor regresa con prueba, etiqueta de servicio y garantía por escrito.</p>
-      <a href="{{ waRecarga }}" target="_blank" rel="noopener" style="display:inline-block;margin-top:26px;background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:16px 24px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Programar recarga por WhatsApp</a>
+      <p style="margin:18px 0 0;max-width:62ch;font-size:17px;line-height:1.6;color:#C6CDD4">Taller propio en Morelia. Su extintor regresa con prueba de funcionamiento, etiqueta y collarín de servicio garantizado.</p>
+      <a href="{{ waRecarga }}" target="_blank" rel="noopener" style="display:inline-block;margin-top:26px;background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:18px 30px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Programar recarga por WhatsApp</a>
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(32px,4.5vw,52px) 16px 0">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px 0">
     <div style="background:linear-gradient(120deg,rgba(242,176,30,.18),rgba(242,176,30,.04)),#1A1E22;border:1px solid rgba(242,176,30,.6);padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 44px">
       <div>
         <p style="margin:0 0 14px;display:inline-block;background:#F2B01E;color:#14171A;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px">NOM-154-SCFI-2005</p>
@@ -764,9 +786,9 @@
         <p style="margin:0;font-size:17px;line-height:1.65;color:#F5F6F7">La NOM-154-SCFI-2005 es la norma que rige el servicio de mantenimiento y recarga de extintores, y obliga a que lo realice personal verificado por una unidad acreditada.</p>
         <p style="margin:14px 0 0;font-size:17px;line-height:1.65;color:#F5F6F7">PRESEQ está verificado de forma ininterrumpida desde {{ cumplimientoDesde }} por la Unidad de Verificación 3RS, acreditada por la Entidad Mexicana de Acreditación (EMA), con registro vigente {{ registro }}. Eso le da certidumbre y garantía sobre el equipo que protege su planta.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
-          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px">Unidad de Verificación 3RS</span>
-          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px">Acreditada por la EMA</span>
-          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px">Registro {{ registro }}</span>
+          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px">Unidad de Verificación 3RS</span>
+          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px">Acreditada por la EMA</span>
+          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px">Registro {{ registro }}</span>
         </div>
       </div>
       <figure style="margin:0">
@@ -776,7 +798,7 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,64px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,90px) 16px">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">01 · Agentes</p>
     <h2 style="margin:0 0 8px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,38px);text-transform:uppercase;color:#F5F6F7">Ocho agentes que recargamos</h2>
     <p style="margin:0 0 26px;font-size:16px;color:#9AA3AD;max-width:60ch">Si su equipo no está en la lista, envíenos la foto de la etiqueta por WhatsApp y le confirmamos.</p>
@@ -791,12 +813,12 @@
   </section>
 
   <section style="background:#1A1E22;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,64px) 16px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,90px) 16px">
       <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">02 · Proceso</p>
       <h2 style="margin:0 0 26px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,38px);text-transform:uppercase;color:#F5F6F7">Cómo trabajamos su equipo</h2>
       <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)">
         <sc-for list="{{ pasosRecarga }}" as="p" hint-placeholder-count="4">
-          <li style="background:#23282E;padding:26px 22px">
+          <li style="background:#23282E;padding:30px 26px">
             <p style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:34px;line-height:1;color:#CE1B1B">{{ p.n }}</p>
             <p style="margin:14px 0 0;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:#F5F6F7">{{ p.title }}</p>
             <p style="margin:8px 0 0;font-size:14.5px;line-height:1.55;color:#9AA3AD">{{ p.desc }}</p>
@@ -806,7 +828,7 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,64px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,90px) 16px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
       <div style="background:#23282E;border:1px solid rgba(255,255,255,.08);padding:clamp(24px,3.5vw,40px)">
         <p style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">03 · Programa anual</p>
@@ -857,7 +879,7 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(40px,5.5vw,72px) 16px 0">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(52px,6.5vw,92px) 16px 0">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">01 · Servicios</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)">
       <sc-for list="{{ sisServicios }}" as="s" hint-placeholder-count="4">
@@ -872,12 +894,12 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(40px,5.5vw,72px) 16px 0">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(52px,6.5vw,92px) 16px 0">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">02 · Proceso por etapas</p>
     <h2 style="margin:0 0 26px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,38px);text-transform:uppercase;color:#F5F6F7">Del proyecto al mantenimiento programado</h2>
     <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px">
       <sc-for list="{{ sisPasos }}" as="p" hint-placeholder-count="4">
-        <li style="position:relative;background:#1A1E22;border:1px solid rgba(255,255,255,.08);border-top:4px solid #CE1B1B;padding:26px 22px 24px">
+        <li style="position:relative;background:#1A1E22;border:1px solid rgba(255,255,255,.08);border-top:4px solid #CE1B1B;padding:30px 26px 24px">
           <p style="margin:0;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9AA3AD">Etapa {{ p.n }}</p>
           <p style="margin:10px 0 0;font-family:Oswald,sans-serif;font-weight:600;font-size:22px;letter-spacing:.02em;text-transform:uppercase;color:#F5F6F7">{{ p.title }}</p>
           <p style="margin:10px 0 0;font-size:14.5px;line-height:1.55;color:#9AA3AD">{{ p.desc }}</p>
@@ -887,9 +909,9 @@
     </ol>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(40px,5.5vw,72px) 16px 0">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(52px,6.5vw,92px) 16px 0">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">03 · Equipamiento asociado</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px">
       <sc-for list="{{ sisEquipo }}" as="p" hint-placeholder-count="4">
         <article style="background:#2B3138;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column">
           <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.alt }}" style="height:160px;background-color:#2B3138;background-image:{{ p.bg }};background-size:cover;background-position:center"></div></sc-if>
@@ -920,7 +942,7 @@
       </sc-if>
       <div style="background:linear-gradient(120deg,#CE1B1B,#8E1010);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:20px">
         <p style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(22px,3vw,30px);text-transform:uppercase;color:#fff;line-height:1.1">¿Su inmueble requiere red de hidrantes?</p>
-        <a href="{{ waHidrantes }}" target="_blank" rel="noopener" style="align-self:flex-start;background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:16px 24px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Proyecto de red de hidrantes</a>
+        <a href="{{ waHidrantes }}" target="_blank" rel="noopener" style="align-self:flex-start;background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:18px 30px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Proyecto de red de hidrantes</a>
       </div>
     </div>
   </section>
@@ -930,15 +952,15 @@
 <sc-if value="{{ isEpp }}" hint-placeholder-val="{{ false }}">
 <div>
   <section style="background:linear-gradient(90deg,rgba(26,30,34,.97) 0%,rgba(26,30,34,.88) 50%,rgba(26,30,34,.5) 100%),url(assets/fotos/hero-epp.webp) center/cover no-repeat,#1A1E22;border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,84px) 16px">
-      <p style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F2B01E">Productos y servicios</p>
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(56px,7.5vw,112px) 16px">
+      <p style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F2B01E">Productos</p>
       <h1 style="margin:0;max-width:20ch;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(32px,5.4vw,58px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase;color:#F5F6F7">EPP y seguridad industrial</h1>
-      <p style="margin:18px 0 0;max-width:62ch;font-size:17px;line-height:1.6;color:#C6CDD4">Equipo de protección personal completo, seleccionado según el análisis de riesgos por puesto que exige la NOM-017-STPS.</p>
-      <a href="{{ waEPP }}" target="_blank" rel="noopener" style="display:inline-block;margin-top:26px;background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:16px 24px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Cotizar EPP por WhatsApp</a>
+      <p style="margin:18px 0 0;max-width:62ch;font-size:17px;line-height:1.6;color:#C6CDD4">Equipo de protección personal completo, seleccionado según el análisis de riesgos por puesto que exige la NOM-017-STPS-2024.</p>
+      <a href="{{ waEPP }}" target="_blank" rel="noopener" style="display:inline-block;margin-top:26px;background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:18px 30px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Cotizar EPP por WhatsApp</a>
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(32px,4.5vw,52px) 16px 0">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px 0">
     <div style="display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:22px">
       <div>
         <p style="margin:0 0 12px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">01 · Protección personal</p>
@@ -946,10 +968,10 @@
       </div>
       <div style="flex:0 1 360px;min-width:min(100%,260px)">
         <label for="preseq-buscador" style="display:block;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9AA3AD;margin-bottom:8px">Buscador</label>
-        <input id="preseq-buscador" type="search" value="{{ query }}" onChange="{{ onQuery }}" placeholder="Guantes de nitrilo" style="width:100%;background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:15px;padding:13px 14px" />
+        <input id="preseq-buscador" type="search" value="{{ query }}" onChange="{{ onQuery }}" placeholder="Guantes de nitrilo" style="width:100%;background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:15px;padding:15px 16px" />
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px">
       <sc-for list="{{ eppItems }}" as="p" hint-placeholder-count="9">
         <article style="background:#2B3138;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column">
           <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="{{ p.alt }}" style="height:170px;background-color:#2B3138;background-image:{{ p.bg }};background-size:cover;background-position:center"></div></sc-if>
@@ -972,13 +994,13 @@
     </sc-if>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,60px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,86px) 16px">
     <div style="border:1px dashed rgba(242,176,30,.55);padding:clamp(20px,3vw,32px)">
       <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-bottom:20px">
         <p style="margin:0;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">02 · Seguridad industrial</p>
         <sc-if value="{{ pend }}" hint-placeholder-val="{{ true }}"><span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#F2B01E;border:1px dashed rgba(242,176,30,.55);padding:4px 8px">Por confirmar ubicación</span></sc-if>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px">
         <sc-for list="{{ provGroups }}" as="g" hint-placeholder-count="5">
           <div style="background:#23282E;border:1px solid rgba(255,255,255,.08);padding:22px">
             <h3 style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:19px;letter-spacing:.03em;text-transform:uppercase;color:#F5F6F7">{{ g.name }}</h3>
@@ -1002,16 +1024,50 @@
   </section>
 </div>
 </sc-if>
+<sc-if value="{{ isBombero }}" hint-placeholder-val="{{ false }}">
+<div>
+  <section style="background:linear-gradient(90deg,rgba(26,30,34,.97) 0%,rgba(26,30,34,.88) 50%,rgba(26,30,34,.5) 100%),url(assets/fotos/practica-brigada-equipamiento.webp) center/cover no-repeat,#1A1E22;border-bottom:1px solid rgba(255,255,255,.08)">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(56px,7.5vw,112px) 16px">
+      <p style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F2B01E">Productos</p>
+      <h1 style="margin:0;max-width:20ch;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(32px,5.4vw,58px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase;color:#F5F6F7">Equipo de bombero</h1>
+      <p style="margin:18px 0 0;max-width:62ch;font-size:17px;line-height:1.6;color:#C6CDD4">Equipo de intervención para brigadas industriales y cuerpos de bomberos. Se surte bajo pedido y conforme a la especificación de cada operación.</p>
+      <a href="{{ waEPP }}" target="_blank" rel="noopener" style="display:inline-block;margin-top:26px;background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:18px 30px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Cotizar equipo de bombero</a>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(44px,6vw,76px) 16px 0">
+    <p style="margin:0 0 20px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">01 · Líneas que manejamos</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px">
+      <article style="background:#1A1E22;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column"><div style="aspect-ratio:4/3;background:linear-gradient(0deg,rgba(20,23,26,.25),rgba(20,23,26,.25)),url(assets/fotos/trajes-bombero-gabinete.webp) center/cover no-repeat,#14171A"></div><div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1 1 auto"><h3 style="margin:0;font-family:Oswald,sans-serif;font-weight:500;font-size:17px;line-height:1.2;color:#F5F6F7">Trajes de bombero</h3><p style="margin:0;font-size:14px;line-height:1.55;color:#9AA3AD">Chaquetón y pantalón de intervención para ataque de fuego estructural, con sus forros interiores.</p><p style="margin:auto 0 0;font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F2B01E">Bajo pedido</p></div></article>
+      <article style="background:#1A1E22;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column"><div style="aspect-ratio:4/3;background:linear-gradient(0deg,rgba(20,23,26,.25),rgba(20,23,26,.25)),url(assets/fotos/casco-bombero-nfpa1971.webp) center/cover no-repeat,#14171A"></div><div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1 1 auto"><h3 style="margin:0;font-family:Oswald,sans-serif;font-weight:500;font-size:17px;line-height:1.2;color:#F5F6F7">Cascos, monjas, guantes y calzado</h3><p style="margin:0;font-size:14px;line-height:1.55;color:#9AA3AD">El resto del conjunto: casco con visor y protector de nuca, monja, guantes y bota de bombero.</p><p style="margin:auto 0 0;font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F2B01E">Bajo pedido</p></div></article>
+      <article style="background:#1A1E22;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column"><div style="aspect-ratio:4/3;background:linear-gradient(0deg,rgba(20,23,26,.25),rgba(20,23,26,.25)),url(assets/fotos/equipo-respiracion-autonoma-msa.webp) center/cover no-repeat,#14171A"></div><div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1 1 auto"><h3 style="margin:0;font-family:Oswald,sans-serif;font-weight:500;font-size:17px;line-height:1.2;color:#F5F6F7">Equipos de respiración autónoma</h3><p style="margin:0;font-size:14px;line-height:1.55;color:#9AA3AD">Cilindro, máscara facial, regulador y arnés, para atmósferas con humo o deficiencia de oxígeno.</p><p style="margin:auto 0 0;font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F2B01E">Bajo pedido</p></div></article>
+      <article style="background:#1A1E22;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column"><div style="aspect-ratio:4/3;background:linear-gradient(0deg,rgba(20,23,26,.25),rgba(20,23,26,.25)),url(assets/fotos/hazmat-espacio-confinado.webp) center/cover no-repeat,#14171A"></div><div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1 1 auto"><h3 style="margin:0;font-family:Oswald,sans-serif;font-weight:500;font-size:17px;line-height:1.2;color:#F5F6F7">Trajes encapsulados</h3><p style="margin:0;font-size:14px;line-height:1.55;color:#9AA3AD">Protección frente a sustancias peligrosas en fugas y derrames, para brigadas de materiales peligrosos.</p><p style="margin:auto 0 0;font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F2B01E">Bajo pedido</p></div></article>
+      <article style="background:#1A1E22;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column"><div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:9px;flex:1 1 auto"><h3 style="margin:0;font-family:Oswald,sans-serif;font-weight:500;font-size:17px;line-height:1.2;color:#F5F6F7">Herramientas y herrajes</h3><p style="margin:0;font-size:14px;line-height:1.55;color:#9AA3AD">Hachas, barras, picos, llaves de coples y herrajes de ataque, para apertura y maniobra durante la emergencia.</p><p style="margin:auto 0 0;font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F2B01E">Bajo pedido</p></div></article>
+    </div>
+  </section>
+
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(30px,4vw,48px) 16px clamp(44px,5vw,70px)">
+    <div style="background:#1A1E22;border:1px solid rgba(255,255,255,.1);border-left:3px solid #CE1B1B;padding:clamp(20px,3vw,30px)">
+      <h2 style="margin:0 0 10px;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(21px,2.8vw,28px);line-height:1.15;text-transform:uppercase;color:#F5F6F7">Cómo se cotiza</h2>
+      <p style="margin:0;max-width:70ch;font-size:16px;line-height:1.6;color:#C6CDD4">Esta línea trabaja bajo pedido. Para cotizar conviene indicar el riesgo que se quiere cubrir, el número de elementos de la brigada y las tallas. Si el equipo es para cumplir un programa interno de protección civil o una inspección de la STPS, lo revisamos junto con el resto del equipamiento.</p>
+      <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px">
+        <a href="{{ waEPP }}" target="_blank" rel="noopener" style="display:inline-block;background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 20px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;color:#0B2C17;filter:brightness(1.06)">Pedir cotización</a>
+        <a href="#/productos/epp-seguridad-industrial" style="display:inline-block;background:transparent;color:#F5F6F7;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 20px;border:1px solid rgba(255,255,255,.22)" style-hover="text-decoration:none;color:#F2B01E;border-color:#F2B01E">Ver EPP y seguridad industrial</a>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
 <sc-if value="{{ isNosotros }}" hint-placeholder-val="{{ false }}">
 <div>
   <section style="background:#1A1E22;border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,64px) 16px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,90px) 16px">
       <p style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F2B01E">Nosotros</p>
       <h1 style="margin:0;max-width:20ch;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(32px,5.4vw,58px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase;color:#F5F6F7">Empresa orgullosamente moreliana</h1>
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,60px) 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px;align-items:start">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,86px) 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px;align-items:start">
     <div>
       <h2 style="margin:0 0 16px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(22px,3vw,32px);text-transform:uppercase;color:#F5F6F7">{{ anosTrayectoria }} años en Morelia</h2>
       <p style="margin:0 0 16px;font-size:17px;line-height:1.65;color:#C6CDD4;max-width:60ch">Desde {{ anoFundacion }} estamos establecidos en Morelia, creciendo junto con nuestros clientes. Somos quien da la cara localmente: entregamos, recargamos, capacitamos y asesoramos en Michoacán y el Bajío, con taller y personal propio en la ciudad.</p>
@@ -1036,7 +1092,7 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,60px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,86px) 16px">
     <p style="margin:0 0 16px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#CE1B1B">Cumplimiento</p>
     <div style="background:linear-gradient(120deg,rgba(242,176,30,.18),rgba(242,176,30,.04)),#1A1E22;border:1px solid rgba(242,176,30,.6);padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 44px">
       <div>
@@ -1047,9 +1103,9 @@
         <p style="margin:0;font-size:17px;line-height:1.65;color:#F5F6F7">La NOM-154-SCFI-2005 es la norma que rige el servicio de mantenimiento y recarga de extintores, y obliga a que lo realice personal verificado por una unidad acreditada.</p>
         <p style="margin:14px 0 0;font-size:17px;line-height:1.65;color:#F5F6F7">PRESEQ está verificado de forma ininterrumpida desde {{ cumplimientoDesde }} por la Unidad de Verificación 3RS, acreditada por la Entidad Mexicana de Acreditación (EMA), con registro vigente {{ registro }}. Eso le da certidumbre y garantía sobre el equipo que protege su planta.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
-          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px">Unidad de Verificación 3RS</span>
-          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px">Acreditada por la EMA</span>
-          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px">Registro {{ registro }}</span>
+          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px">Unidad de Verificación 3RS</span>
+          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px">Acreditada por la EMA</span>
+          <span style="background:#14171A;border:1px solid rgba(242,176,30,.45);color:#F2B01E;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px">Registro {{ registro }}</span>
         </div>
       </div>
       <figure style="margin:0">
@@ -1072,7 +1128,7 @@
   </section>
 
   <section style="background:#1A1E22;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,60px) 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,86px) 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px">
       <div>
         <h2 style="margin:0 0 20px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(22px,3vw,32px);text-transform:uppercase;color:#F5F6F7">Cobertura</h2>
         <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px">
@@ -1091,7 +1147,7 @@
     </div>
   </section>
 
-  <section style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,60px) 16px">
+  <section style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,86px) 16px">
     <h2 style="margin:0 0 6px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(22px,3vw,32px);text-transform:uppercase;color:#F5F6F7">Marcas que distribuimos</h2>
     <p style="margin:0 0 22px;font-size:15px;color:#9AA3AD">Trabajamos con equipo original de fabricantes certificados. Cada marca responde por su garantía y nosotros por la instalación, la recarga y el servicio.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(108px,26vw,156px),1fr));gap:10px">
@@ -1113,7 +1169,7 @@
 <sc-if value="{{ isContacto }}" hint-placeholder-val="{{ false }}">
 <div>
   <section style="background:#1A1E22;border-bottom:1px solid rgba(255,255,255,.08)">
-    <div style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,64px) 16px">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(48px,6.5vw,90px) 16px">
       <p style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F2B01E">Contacto</p>
       <h1 style="margin:0;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(32px,5.4vw,58px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase;color:#F5F6F7">Hablemos de su cotización</h1>
       <p style="margin:18px 0 0;max-width:60ch;font-size:17px;line-height:1.6;color:#C6CDD4">Atención directa con quien va a dar el servicio.</p>
@@ -1161,27 +1217,27 @@
     <form onSubmit="{{ onSubmit }}" style="background:#23282E;border:1px solid rgba(255,255,255,.08);padding:clamp(24px,4vw,40px)">
       <h2 style="margin:0 0 8px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(22px,3vw,32px);text-transform:uppercase;color:#F5F6F7">Formulario de cotización</h2>
       <p style="margin:0 0 28px;font-size:16px;color:#9AA3AD">Los campos marcados con * son obligatorios.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px">
         <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#C6CDD4">Nombre *
-          <input type="text" required="" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:13px 14px" />
+          <input type="text" required="" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:15px 16px" />
         </label>
         <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#C6CDD4">Empresa *
-          <input type="text" required="" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:13px 14px" />
+          <input type="text" required="" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:15px 16px" />
         </label>
         <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#C6CDD4">Giro
-          <input type="text" placeholder="Industria, comercio, condominio…" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:13px 14px" />
+          <input type="text" placeholder="Industria, comercio, condominio…" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:15px 16px" />
         </label>
         <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#C6CDD4">Ciudad y estado *
-          <input type="text" required="" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:13px 14px" />
+          <input type="text" required="" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:15px 16px" />
         </label>
         <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#C6CDD4">Teléfono *
-          <input type="tel" required="" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:13px 14px" />
+          <input type="tel" required="" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:15px 16px" />
         </label>
         <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#C6CDD4">Correo
-          <input type="email" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:13px 14px" />
+          <input type="email" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:15px 16px" />
         </label>
         <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#C6CDD4">Tipo de necesidad *
-          <select required="" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:13px 14px">
+          <select required="" style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:15px 16px">
             <option>Extintores nuevos</option>
             <option>Recarga y mantenimiento</option>
             <option>Sistemas contra incendio</option>
@@ -1196,10 +1252,10 @@
         </label>
       </div>
       <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#C6CDD4;margin-top:18px">Descripción de la necesidad
-        <textarea rows="5" placeholder="Cantidades, capacidades, ubicación y fecha requerida." style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:13px 14px;resize:vertical"></textarea>
+        <textarea rows="5" placeholder="Cantidades, capacidades, ubicación y fecha requerida." style="background:#1A1E22;border:1px solid rgba(255,255,255,.14);color:#F5F6F7;font-size:16px;padding:15px 16px;resize:vertical"></textarea>
       </label>
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:26px">
-        <button type="submit" style="background:linear-gradient(135deg,#CE1B1B,#8E1010);border:1px solid rgba(255,255,255,.12);color:#fff;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.07em;text-transform:uppercase;padding:17px 30px;cursor:pointer" style-hover="filter:brightness(1.12)">Enviar solicitud</button>
+        <button type="submit" style="background:linear-gradient(135deg,#CE1B1B,#8E1010);border:1px solid rgba(255,255,255,.12);color:#fff;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.07em;text-transform:uppercase;padding:19px 34px;cursor:pointer" style-hover="filter:brightness(1.12)">Enviar solicitud</button>
         <span style="font-size:14px;color:#9AA3AD">o escríbanos directo por <a href="{{ waHref }}" target="_blank" rel="noopener">WhatsApp</a></span>
       </div>
       <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
@@ -1214,12 +1270,12 @@
   <section aria-label="Contacto directo" style="background:linear-gradient(120deg,#CE1B1B,#8E1010);border-top:1px solid rgba(255,255,255,.12)">
     <div style="max-width:1320px;margin:0 auto;padding:clamp(34px,5vw,56px) 16px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between">
       <div>
-        <p style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(22px,3.2vw,34px);text-transform:uppercase;color:#fff;line-height:1.1">Atención inmediata para su planta</p>
+        <p style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(22px,3.2vw,34px);text-transform:uppercase;color:#fff;line-height:1.1">Atención inmediata para su empresa</p>
         <p style="margin:10px 0 0;font-size:16px;color:#FFE3E3">{{ horario }}</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:12px">
-        <a href="{{ telHref }}" style="background:#14171A;color:#F5F6F7;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:16px 24px;border:1px solid rgba(255,255,255,.14)" style-hover="color:#fff;text-decoration:none;background:#000">{{ telefonoPrincipal }}</a>
-        <a href="{{ waContext }}" target="_blank" rel="noopener" style="background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:16px 24px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;filter:brightness(1.06);color:#0B2C17">WhatsApp</a>
+        <a href="{{ telHref }}" style="background:#14171A;color:#F5F6F7;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:18px 30px;border:1px solid rgba(255,255,255,.14)" style-hover="color:#fff;text-decoration:none;background:#000">{{ telefonoPrincipal }}</a>
+        <a href="{{ waContext }}" target="_blank" rel="noopener" style="background:#25D366;color:#0B2C17;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:18px 30px;border:1px solid rgba(0,0,0,.2)" style-hover="text-decoration:none;filter:brightness(1.06);color:#0B2C17">WhatsApp</a>
       </div>
     </div>
   </section>
@@ -1243,7 +1299,7 @@
     <div>
       <h2 style="margin:0 0 14px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#F5F6F7">Contacto</h2>
       <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#9AA3AD">Punhuato No. 86, Col. Lomas de Guayangareo, C.P. 58240, Morelia, Michoacán.</p>
-      <p style="margin:0;font-size:14px;line-height:1.9;color:#C6CDD4">WhatsApp 443 209 6241<br />Oficina 443 320 7106<br />Oficina 443 445 0138</p>
+      <p style="margin:0;font-size:14px;line-height:1.9;color:#C6CDD4">Atención a clientes y cotizaciones 443 445 0138 · WhatsApp<br />Oficina 443 320 7106<br />Oficina 443 209 6241</p>
       <p style="margin:12px 0 0;font-size:14px;line-height:1.6;color:#9AA3AD">{{ horario }}</p>
     </div>
   </div>
@@ -1275,7 +1331,7 @@
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;mostrarPendientes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Vista&quot;},&quot;anoFundacion&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2004&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Trayectoria&quot;},&quot;anosTrayectoria&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:22,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:1,&quot;max&quot;:60,&quot;unit&quot;:&quot;años&quot;,&quot;section&quot;:&quot;Trayectoria&quot;},&quot;cumplimientoDesde&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2008&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Trayectoria&quot;},&quot;registro&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;3RS 065 2026&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Trayectoria&quot;},&quot;marcaRegistrada&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;existencia del registro y número por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;clienteAncla&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Proveedor ininterrumpido de una de las embotelladoras más grandes del país.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;responsableSistemas&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nombre, cédula profesional y credenciales de quien firma los proyectos de red de hidrantes: por confirmar.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;liderHazop&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Responsable técnico de los estudios HAZOP y de riesgo: nombre, cédula y credenciales por confirmar.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;duracionCursos&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Duración por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;modalidadCursos&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Modalidad por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;cupoCursos&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Cupo por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;tiempoEntrega&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Por confirmar con el cliente&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;recoleccion&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Por confirmar con el cliente&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;prestamo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Por confirmar con el cliente&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;aniosNom&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;001:2008, 002:2010, 004:1999, 009:2011, 017:2008, 018:2015, 019:2011, 022:2015, 025:2008, 026:2008, 030:2009&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Normas (verificar DOF)&quot;},&quot;telefonoPrincipal&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;443 209 6241&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;524432096241&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;horario&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Lunes a viernes de 9:00 a 18:00 · Sábado de 9:00 a 14:00&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;correo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Correo oficial por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;sitioWeb&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Dominio por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;mostrarPendientes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Vista&quot;},&quot;anoFundacion&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2004&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Trayectoria&quot;},&quot;anosTrayectoria&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:22,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:1,&quot;max&quot;:60,&quot;unit&quot;:&quot;años&quot;,&quot;section&quot;:&quot;Trayectoria&quot;},&quot;cumplimientoDesde&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2008&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Trayectoria&quot;},&quot;registro&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;3RS 065 2026&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Trayectoria&quot;},&quot;marcaRegistrada&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;existencia del registro y número por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;clienteAncla&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Proveedor ininterrumpido de una de las embotelladoras más grandes del país.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;responsableSistemas&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Nombre, cédula profesional y credenciales de quien firma los proyectos de red de hidrantes: por confirmar.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;liderHazop&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Responsable técnico de los estudios HAZOP y de riesgo: nombre, cédula y credenciales por confirmar.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;duracionCursos&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Duración por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;modalidadCursos&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Modalidad por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;cupoCursos&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Cupo por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;tiempoEntrega&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Por confirmar con el cliente&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;recoleccion&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Por confirmar con el cliente&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;prestamo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Por confirmar con el cliente&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Pendientes&quot;},&quot;aniosNom&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;001:2008, 002:2010, 004:1999, 009:2011, 017:2024, 018:2015, 019:2011, 022:2015, 025:2008, 026:2008, 030:2009&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Normas (verificar DOF)&quot;},&quot;telefonoPrincipal&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;443 445 0138&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;524434450138&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;horario&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Lunes a viernes de 9:00 a 18:00 · Sábado de 9:00 a 14:00&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;correo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Correo oficial por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;sitioWeb&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Dominio por confirmar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;}}">
 const WA_BASE = 'Hola PRESEQ, vengo de su sitio web y ';
 const WA = {
   general: 'necesito información.', extintores: 'necesito cotización de extintores.',
@@ -1285,26 +1341,27 @@ const WA = {
   hidrantes: 'me interesa un proyecto de red de hidrantes.', epp: 'necesito cotización de equipo de protección personal.',
   quote: 'solicito cotización de los siguientes productos:'
 };
-const PS = 'Productos y servicios';
+const PS = 'Productos';
+const SV = 'Servicios';
 const PAGES = {
   inicio: { path: '', crumbs: [], wa: 'general' },
-  consPC: { path: 'consultoria/proteccion-civil', crumbs: [['Consultoría'], ['Consultoría en Protección Civil']], wa: 'consultoriaPC' },
-  consSTPS: { path: 'consultoria/stps', crumbs: [['Consultoría'], ['Consultoría STPS']], wa: 'inspeccion' },
-  capac: { path: 'capacitaciones', crumbs: [['Capacitaciones']], wa: 'capacitacion' },
-  norma: { path: 'capacitaciones', crumbs: [['Capacitaciones', 'capac']], wa: 'capacitacion' },
-  ext: { path: 'productos/extintores', crumbs: [[PS], ['Extintores y recargas']], wa: 'extintores' },
-  recargas: { path: 'productos/extintores/recargas-y-mantenimiento', crumbs: [[PS], ['Extintores y recargas', 'ext'], ['Recargas y mantenimiento']], wa: 'recarga' },
+  consPC: { path: 'consultoria/proteccion-civil', crumbs: [[SV], ['Consultoría en Protección Civil']], wa: 'consultoriaPC' },
+  consSTPS: { path: 'consultoria/stps', crumbs: [[SV], ['Consultoría STPS']], wa: 'inspeccion' },
+  capac: { path: 'capacitaciones', crumbs: [[SV], ['Capacitaciones']], wa: 'capacitacion' },
+  norma: { path: 'capacitaciones', crumbs: [[SV], ['Capacitaciones', 'capac']], wa: 'capacitacion' },
+  ext: { path: 'productos/extintores', crumbs: [[PS], ['Extintores nuevos']], wa: 'extintores' },
+  recargas: { path: 'productos/extintores/recargas-y-mantenimiento', crumbs: [[PS], ['Extintores nuevos', 'ext'], ['Recargas y mantenimiento']], wa: 'recarga' },
   sistemas: { path: 'productos/sistemas-contra-incendio', crumbs: [[PS], ['Sistemas contra incendio']], wa: 'hidrantes' },
   epp: { path: 'productos/epp-seguridad-industrial', crumbs: [[PS], ['EPP y seguridad industrial']], wa: 'epp' },
+  bombero: { path: 'productos/equipo-de-bombero', crumbs: [[PS], ['EPP y seguridad industrial', 'epp'], ['Equipo de bombero']], wa: 'epp' },
   nosotros: { path: 'nosotros', crumbs: [['Nosotros']], wa: 'general' },
   contacto: { path: 'contacto', crumbs: [['Contacto']], wa: 'general' }
 };
 const href = k => '#/' + PAGES[k].path;
 const NAV = [
   { label: 'Inicio', page: 'inicio' },
-  { label: 'Consultoría', kids: [{ label: 'Consultoría en Protección Civil', page: 'consPC' }, { label: 'Consultoría STPS', page: 'consSTPS' }] },
-  { label: 'Capacitaciones', page: 'capac', also: ['norma'] },
-  { label: 'Productos y servicios', kids: [{ label: 'Extintores y recargas', page: 'ext' }, { label: 'Recargas y mantenimiento', page: 'recargas', sub: true }, { label: 'Sistemas contra incendio', page: 'sistemas', nuevo: true }, { label: 'EPP y seguridad industrial', page: 'epp' }] },
+  { label: 'Productos', kids: [{ label: 'Extintores nuevos', page: 'ext' }, { label: 'Recargas y mantenimiento', page: 'recargas', sub: true }, { label: 'Sistemas contra incendio', page: 'sistemas', nuevo: true }, { label: 'EPP y seguridad industrial', page: 'epp' }, { label: 'Equipo de bombero', page: 'bombero', sub: true }] },
+  { label: 'Servicios', kids: [{ label: 'Capacitaciones', page: 'capac' }, { label: 'Consultoría en Protección Civil', page: 'consPC' }, { label: 'Consultoría STPS', page: 'consSTPS' }], also: ['norma'] },
   { label: 'Nosotros', page: 'nosotros' },
   { label: 'Contacto', page: 'contacto' }
 ];
@@ -1316,8 +1373,9 @@ function parseRoute(h) {
   return { page: k || 'inicio', nom: null };
 }
 
+const NUM = { 6: 'Seis', 7: 'Siete', 8: 'Ocho', 9: 'Nueve', 10: 'Diez', 11: 'Once', 12: 'Doce' };
 const FUEGOS = [
-  { k: 'Todos', label: 'Todos', desc: 'Ocho agentes' },
+  { k: 'Todos', label: '', desc: '' },
   { k: 'A', label: 'Clase A', desc: 'Sólidos ordinarios' },
   { k: 'B', label: 'Clase B', desc: 'Líquidos inflamables' },
   { k: 'C', label: 'Clase C', desc: 'Equipo eléctrico energizado' },
@@ -1333,13 +1391,16 @@ const AGENTES = [
   { name: 'Clase K para cocinas', clases: ['K'], aplic: 'Cocinas industriales, restaurantes y comedores.', desc: 'Actúa sobre grasas y aceites de cocción: los convierte en una capa que sofoca y enfría la superficie.', caps: ['6 litros', '10 litros'], img: 'clase-k' },
   { name: 'Agente limpio HFC-236-A', clases: ['A', 'B', 'C'], aplic: 'Sitios de cómputo, salas de control, archivos y equipo delicado.', desc: 'No conduce electricidad ni deja residuo: protege el equipo mientras extingue.', caps: ['1 kg', '2.5 kg', '4.5 kg', '6 kg'], img: 'hfc236' },
   { name: 'Clase D para metales', clases: ['D'], aplic: 'Talleres de maquinado, fundición y manejo de magnesio, aluminio o sodio.', desc: 'Polvo especial que forma una costra sobre el metal combustible y lo aísla del oxígeno.', caps: ['9 kg'], img: 'clase-d' },
+  { name: 'AVD para baterías de litio', clases: ['Litio', 'A'], aplic: 'Salas de baterías, montacargas eléctricos, centros de carga y almacenes de celdas de litio.', desc: 'Dispersión acuosa de vermiculita: al descargar forma una capa cerámica sobre la celda, la aísla del oxígeno y frena la propagación térmica hacia las baterías vecinas.', caps: ['6 litros', '25 litros'] },
+  { name: 'Halotrón', clases: ['A', 'B', 'C'], aplic: 'Centros de datos, salas de control, laboratorios, aviación y equipo electrónico delicado.', desc: 'Agente limpio que se evapora sin dejar residuo y no conduce electricidad: extingue sin dañar el equipo que protege.', caps: ['Portátil', 'Unidad móvil'] },
   { name: 'Extintor de espuma encapsuladora F-500', clases: ['Litio'], aplic: 'Vehículos eléctricos, montacargas eléctricos, salas de baterías, almacenes de litio y flotillas.', desc: 'Tecnología de triple acción: enfría, encapsula los vapores y evita la reignición. Efectivo en fuegos clase A, B y D, y en riesgo eléctrico incluidas las baterías de litio. Reduce la temperatura con rapidez, de modo que el fuego no revive. Agente biodegradable y no tóxico, apto para espacios cerrados con personal. Un solo equipo cubre riesgos que de otro modo exigirían varios extintores específicos.', caps: ['2.5 galones', '6 litros', '10 litros'], img: 'f500' }
 ];
 const EXT_EXTRAS = [
   { grupo: 'Extintor automático', name: 'Extintor automático de agente limpio HFC-236-A', uso: 'Cuartos eléctricos y espacios sin vigilancia: descarga solo al detectar fuego.', caps: ['Con detector de humo', 'Sin detector de humo'] },
   { grupo: 'Extintor automático', name: 'Extintor automático PQS', uso: 'Cabinas de maquinaria y espacios cerrados.', caps: ['Con detector de humo', 'Sin detector de humo'] },
   { grupo: 'Unidad móvil', name: 'Unidad móvil sobre carretilla', uso: 'Naves industriales, patios de maniobra y estaciones de carga: mayor autonomía y alcance.', caps: ['35 kg', '50 kg', '70 kg'], img: 'unidad-movil' },
-  { grupo: 'Refacciones', name: 'Refacciones originales para extintor', uso: 'Válvula, manómetro, manguera, difusor, pasador y sello de garantía.', caps: ['Por pieza'], img: 'recarga-cilindros' }
+  { grupo: 'Equipos especiales', name: 'Soportes para extintor', uso: 'Abrazadera, brackets, porta extintor de pared y soporte con base.', caps: ['Pared', 'Piso'] },
+  { grupo: 'Equipos especiales', name: 'Funda para extintor', uso: 'Protege el extintor del sol, la lluvia y el polvo en patios, obra y áreas exteriores. Ventana transparente para revisar la etiqueta de servicio y el manómetro sin retirarla.', caps: ['Según la capacidad del extintor', 'Medida especial'], img: 'funda-extintor' }
 ];
 const SIS_EQUIPO = [
   { name: 'Gabinetes', uso: 'Gabinete para hidrante con manguera, chiflón y válvula; gabinetes para extintor en acero inoxidable.', caps: ['Para hidrante', 'Para extintor'], img: 'gabinete-hidrante' },
@@ -1347,29 +1408,29 @@ const SIS_EQUIPO = [
   { name: 'Válvulas', uso: 'Válvulas para la red de hidrantes, según especificación del proyecto.', caps: ['Según proyecto'] },
   { name: 'Chiflones', uso: 'Chorro directo y niebla según el riesgo a proteger.', caps: ['Chorro y niebla'] }
 ];
-const PROD_IMG = { 'Casco de seguridad': 'casco', 'Protección facial y ocular': 'googles', 'Protección auditiva': 'auditiva', 'Protección respiratoria': 'respirador', 'Protección para manos': 'guantes', 'Protección corporal': 'overol', 'Chalecos reflejantes y de malla': 'chaleco', 'Calzado de protección con casquillo': 'botas', 'Ropa desechable y trajes encapsulados': 'traje-desechable' };
+const PROD_IMG = { 'Casco de seguridad': 'casco', 'Protección facial y ocular': 'googles', 'Protección auditiva': 'auditiva', 'Protección respiratoria': 'respirador', 'Protección para manos': 'guantes', 'Protección corporal': 'overol', 'Chalecos reflejantes': 'chaleco', 'Calzado de protección con casquillo y dieléctrico': 'botas', 'Ropa protectora y trajes encapsulados': 'traje-desechable' };
 const EPP = [
-  { name: 'Casco de seguridad', uso: 'Riesgo de impacto y caída de objetos.', caps: ['10 colores', 'Ala ancha', 'Tipo gorra'], norma: 'NOM-115-STPS', img: 'casco-epp' },
-  { name: 'Protección facial y ocular', uso: 'Partículas, salpicaduras y soldadura.', caps: ['Lentes', 'Goggles', 'Careta para soldar'], norma: 'NOM-017-STPS' },
-  { name: 'Protección auditiva', uso: 'Áreas con ruido por encima del límite permisible.', caps: ['Tapones', 'Diademas', 'Dispensador'], norma: 'NOM-011-STPS' },
-  { name: 'Protección respiratoria', uso: 'Polvos, vapores y atmósferas contaminadas.', caps: ['Mascarillas', 'Respirador de cartucho'], norma: 'NOM-116-STPS', img: 'respiratoria' },
-  { name: 'Protección para manos', uso: 'Corte, impacto, químicos y manejo de materiales.', caps: ['Carnaza', 'Nitrilo', 'Poliuretano', 'Anticorte'], norma: 'NOM-017-STPS' },
-  { name: 'Protección corporal', uso: 'Lluvia, calor radiante y alta visibilidad.', caps: ['Impermeables', 'Ponchos', 'Mandiles'], norma: 'NOM-017-STPS', img: 'corporal' },
-  { name: 'Chalecos reflejantes y de malla', uso: 'Maniobras, patio y vialidad interna.', caps: ['Multicolor', 'Gorras reflejantes'], norma: 'NOM-017-STPS', img: 'chalecos' },
-  { name: 'Calzado de protección con casquillo', uso: 'Riesgo de impacto y compresión en pie.', caps: ['Bota industrial', 'Tenis industrial'], norma: 'NOM-113-STPS' },
-  { name: 'Ropa desechable y trajes encapsulados', uso: 'Manejo de químicos y control de partículas.', caps: ['Químicos', 'Partículas'], norma: 'NOM-017-STPS', img: 'encapsulados' }
+  { name: 'Casco de seguridad', uso: 'Riesgo de impacto y caída de objetos.', caps: ['Colores', 'Ala ancha', 'Tipo gorra'], norma: 'NOM-115-STPS', img: 'casco-epp' },
+  { name: 'Protección facial y ocular', uso: 'Partículas, salpicaduras y soldadura.', caps: ['Lentes', 'Goggles', 'Careta para soldar'], norma: 'NOM-017-STPS-2024' },
+  { name: 'Protección auditiva', uso: 'Áreas con ruido por encima del límite permisible.', caps: ['Tapones', 'Orejeras', 'Diademas', 'Dispensador'], norma: 'NOM-011-STPS' },
+  { name: 'Protección respiratoria', uso: 'Polvos, vapores y atmósferas contaminadas.', caps: ['Mascarillas', 'Respirador de cartucho', 'Equipos de respiración autónoma'], norma: 'NOM-116-STPS', img: 'respiratoria' },
+  { name: 'Protección para manos', uso: 'Corte, impacto, químicos y manejo de materiales.', caps: ['Carnaza', 'Nitrilo', 'Poliuretano', 'Anticorte'], norma: 'NOM-017-STPS-2024' },
+  { name: 'Protección corporal', uso: 'Lluvia, calor radiante y alta visibilidad.', caps: ['Impermeables', 'Ponchos', 'Mandiles'], norma: 'NOM-017-STPS-2024', img: 'corporal' },
+  { name: 'Chalecos reflejantes', uso: 'Maniobras, patio y vialidad interna.', caps: ['Malla', 'Tipo reportero', 'Tipo ciclista', 'Gorras reflejantes', 'Multicolores y alta visibilidad'], norma: 'NOM-017-STPS-2024', img: 'chalecos' },
+  { name: 'Calzado de protección con casquillo y dieléctrico', uso: 'Riesgo de impacto y compresión en pie.', caps: ['Bota industrial', 'Tenis industrial'], norma: 'NOM-113-STPS' },
+  { name: 'Ropa protectora y trajes encapsulados', uso: 'Manejo de químicos y control de partículas.', caps: ['Químicos', 'Partículas'], norma: 'NOM-017-STPS-2024', img: 'encapsulados' }
 ];
 const PROV = [
   { name: 'Señalamientos', desc: 'NOM-026-STPS y NOM-003-SEGOB, fabricados a medida y en material luminiscente.', items: [
-    ['Señales de ruta de evacuación y salida', 'Estándar · luminiscente'], ['Señales de equipo contra incendio', 'Acrílico · PVC · lámina'], ['Señales de prohibición, obligación y peligro', 'Serie completa'], ['Identificación de sustancias peligrosas', 'Rombo · norma armonizada'], ['Placas personalizadas a medida', 'Medida libre']] },
-  { name: 'Primeros auxilios', desc: 'Atención prehospitalaria para brigadas, dimensionada según su plantilla.', items: [
-    ['Camilla rígida con sujetadores', 'Tabla larga · canastilla'], ['Collarines e inmovilizadores', 'Ajustable · pediátrico'], ['Férulas de inmovilización', 'Juego · pieza'], ['Botiquín empresarial', 'Básico · intermedio · industrial']] },
+    ['Equipo contra incendios', 'Extintor · Alarmas · Hidrantes · Equipo de bombero'], ['Protección civil', 'Ruta de evacuación · Salida de emergencia · Botiquín · Escaleras · ¿Qué hacer en caso de sismo o incendio?'], ['Señales de prohibición, obligación y peligro', 'No fumar · Prohibido el paso · No usar celular · Solo personal autorizado · No usar elevador'], ['Seguridad industrial', 'Uso obligatorio de · Sanitarios · Avisos de precaución y peligro']] },
+  { name: 'Primeros auxilios', desc: 'Equipo de atención prehospitalaria para brigadistas.', items: [
+    ['Botiquines', 'Fijos sin equipar · portátiles equipados tipo mochila y maletín'], ['Camillas rígidas', 'Con equipo o sin equipo de inmovilización'], ['Equipos de inmovilización', 'Férulas · collarines'], ['Camillas de rescate y evacuación', 'Marina · tijera · abatible · canasta · lona']] },
   { name: 'Detección y alarmas', desc: 'Detección temprana y notificación para evacuar a tiempo.', items: [
-    ['Detector de humo', 'Fotoeléctrico · iónico'], ['Detector de oxígeno y multigases', '1 gas · 4 gases'], ['Estación manual de alarma', 'Direccionable · convencional'], ['Panel de detección y alarma', 'Por zonas · direccionable'], ['Sirenas, estrobos y megáfonos', 'Aviso audible y visual']] },
+    ['Detector de humo', 'De pila · fotoeléctrico · iónico'], ['Detector de oxígeno y multigases', '1 gas · 4 gases'], ['Estación manual de alarma', 'Individual · interconectable'], ['Panel de detección y alarma', 'Por zonas · direccionable'], ['Alarmas y megáfonos', 'Aviso audible y visual']] },
   { name: 'Línea industrial vial', desc: 'Delimitación de áreas y control de tránsito interno.', items: [
-    ['Conos de seguridad', '45 · 70 · 90 cm'], ['Barricadas y barreras', 'Plástica · metálica'], ['Postes delimitadores', 'Fijo · removible'], ['Cintas de precaución y peligro', 'Rollo']] },
+    ['Conos de seguridad', '45 · 70 · 90 cm'], ['Barricadas y barreras', 'Plástica'], ['Postes delimitadores', 'Removible'], ['Cintas de precaución y peligro', 'Rollo'], ['Abanderamiento y aviso visual', 'Banderas · banderolas · bastón luminoso · cono de viento']] },
   { name: 'Accesorios de seguridad vial', desc: 'Accesorios de piso para estacionamientos, fraccionamientos y vialidades internas.', items: [
-    ['Tope reductor de velocidad', 'Hule · polímero'], ['Boya ojo de gato', '1 cara · 2 caras'], ['Tope de estacionamiento personalizado', 'Con logotipo del cliente']] }
+    ['Tope reductor de velocidad', 'Hule · polímero'], ['Boya ojo de gato', '1 cara · 2 caras'], ['Tope de estacionamiento', 'Tope corto · tope largo']] }
 ];
 const NOMS = [
   { id: '001', titulo: 'Edificios, locales e instalaciones', exige: 'Condiciones de seguridad en el centro de trabajo: pisos, escaleras, rampas, barandales, techos y áreas de circulación en buen estado, con mantenimiento documentado.', aplica: 'Todos los centros de trabajo, sin importar giro ni tamaño.', curso: 'Recorridos de verificación y orden y limpieza', producto: 'Señalización de circulación', go: 'epp', cta: 'Ver señalamientos' },
@@ -1384,7 +1445,7 @@ const NOMS = [
   { id: '026', titulo: 'Colores y señales de seguridad', exige: 'Colores, formas y pictogramas de seguridad, señalización de rutas de evacuación y equipo contra incendio, e identificación de fluidos conducidos en tuberías.', aplica: 'Todos los centros de trabajo.', curso: 'Evacuación de emergencias', producto: 'Señalamientos fabricados a medida', go: 'epp', cta: 'Ver señalamientos' },
   { id: '030', titulo: 'Servicios preventivos de seguridad y salud', exige: 'Diagnóstico de las condiciones de seguridad y salud, programa de seguridad y salud en el trabajo, y responsable de los servicios preventivos.', aplica: 'Todos los centros de trabajo; el alcance depende del número de trabajadores.', curso: 'Formación de brigadas y programa de seguridad', producto: 'Diagnóstico y documentación', go: 'consSTPS', cta: 'Ver consultoría STPS' }
 ];
-const ANIOS_DEF = '001:2008, 002:2010, 004:1999, 009:2011, 017:2008, 018:2015, 019:2011, 022:2015, 025:2008, 026:2008, 030:2009';
+const ANIOS_DEF = '001:2008, 002:2010, 004:1999, 009:2011, 017:2024, 018:2015, 019:2011, 022:2015, 025:2008, 026:2008, 030:2009';
 const CURSOS_PC = [
   { name: 'Formación de brigadas', desc: 'Estructura, funciones y mando de la brigada multifuncional, con equipamiento mínimo y ejercicio integral.', para: 'Personal designado de planta, escuela o inmueble.' },
   { name: 'Prevención de incendios', desc: 'Teoría del fuego, clases de fuego, agentes extintores y medidas preventivas por área de riesgo.', para: 'Brigada y supervisores de área.' },
@@ -1432,7 +1493,7 @@ class Component extends DCLogic {
     window.scrollTo(0, 0);
   }
   wa(key, extra) {
-    const num = (this.props.whatsapp || '524432096241').replace(/\D/g, '');
+    const num = (this.props.whatsapp || '524434450138').replace(/\D/g, '');
     return 'https://wa.me/' + num + '?text=' + encodeURIComponent(WA_BASE + WA[key] + (extra || ''));
   }
   toggleQ(name, group) {
@@ -1455,7 +1516,7 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state, p = this.props;
-    const tel = p.telefonoPrincipal || '443 209 6241';
+    const tel = p.telefonoPrincipal || '443 445 0138';
     const isDesktop = s.w >= 1100;
     const registro = p.registro || '3RS 065 2026';
     const desde = p.cumplimientoDesde || '2008';
@@ -1519,13 +1580,13 @@ class Component extends DCLogic {
       isInicio: s.page === 'inicio', notInicio: s.page !== 'inicio',
       isConsPC: s.page === 'consPC', isConsSTPS: s.page === 'consSTPS',
       isCapac: s.page === 'capac', isNorma: s.page === 'norma',
-      isExt: s.page === 'ext', isRecargas: s.page === 'recargas', isSistemas: s.page === 'sistemas', isEpp: s.page === 'epp',
+      isExt: s.page === 'ext', isRecargas: s.page === 'recargas', isSistemas: s.page === 'sistemas', isEpp: s.page === 'epp', isBombero: s.page === 'bombero',
       isNosotros: s.page === 'nosotros', isContacto: s.page === 'contacto',
       showCtaBand: s.page !== 'contacto' && s.page !== 'consSTPS',
       crumbs, urlPath,
 
       nav: NAV.map((n, i) => {
-        const active = n.kids ? n.kids.some(k => k.page === s.page) : (n.page === s.page || (n.also || []).indexOf(s.page) > -1);
+        const active = (n.kids ? n.kids.some(k => k.page === s.page) : n.page === s.page) || (n.also || []).indexOf(s.page) > -1;
         return {
           label: n.label, isLink: !n.kids, hasKids: !!n.kids,
           href: n.page ? href(n.page) : '', current: active ? 'page' : undefined,
@@ -1553,10 +1614,10 @@ class Component extends DCLogic {
         { t: 'Dictámenes estructurales y eléctricos', d: 'Elaboración y dictaminación' },
         { t: 'Sistemas contra incendio', d: 'Proyectos e instalaciones' }
       ],
-      servLista: ['Extintores nuevos', 'Recargas y mantenimiento', 'Señalamientos NOM-026-STPS-2008 y NOM-003-SEGOB-2011', 'Gabinetes para extintor e hidrantes', 'Sistemas contra incendio', 'Capacitaciones de Protección Civil y STPS', 'Consultoría en Protección Civil y STPS', 'EPP y seguridad industrial', 'Herrajes y accesorios contra incendio', 'Botiquines, camillas y detectores de humo', 'Equipos de bombero, autónomos y encapsulados', 'Camiones de bomberos, ambulancias y bombas contra incendio'],
+      servLista: ['Extintores nuevos', 'Recargas y mantenimiento', 'Señalamientos NOM-026-STPS-2008 y NOM-003-SEGOB-2011', 'Gabinetes para extintor e hidrantes', 'Sistemas contra incendio', 'Capacitaciones de Protección Civil y STPS', 'Consultoría en Protección Civil y STPS', 'EPP y seguridad industrial', 'Herrajes y accesorios contra incendio', 'Botiquines, camillas y detectores de humo', 'Equipos de bombero, autónomos, encapsulados y herramientas de bombero', 'Camiones de bomberos, ambulancias y bombas contra incendio'],
       accesos: [
-        { title: 'Productos y servicios', desc: 'Extintores nuevos por tipo de fuego, recargas y gabinetes, señalamientos de protección civil, detectores de humo, botiquines, sistemas contra incendio y equipo de protección personal.', links: [
-          { label: 'Extintores y recargas', href: href('ext') }, { label: 'Recargas y mantenimiento', href: href('recargas') }, { label: 'Sistemas contra incendio', href: href('sistemas') }, { label: 'EPP y seguridad industrial', href: href('epp') }] },
+        { title: 'Productos', desc: 'Extintores nuevos por tipo de fuego, recargas y gabinetes, señalamientos de protección civil, detectores de humo, botiquines, sistemas contra incendio, equipo de protección personal y equipos de bombero: autónomos, encapsulados y herramientas de bombero.', links: [
+          { label: 'Extintores nuevos', href: href('ext') }, { label: 'Recargas y mantenimiento', href: href('recargas') }, { label: 'Sistemas contra incendio', href: href('sistemas') }, { label: 'EPP y seguridad industrial', href: href('epp') }] },
         { title: 'Capacitaciones', desc: 'Más de 15 cursos en materia de Protección Civil para brigadas y 11 en materia de la STPS. Formación de brigadas de emergencia, con constancias y registros de Protección Civil y STPS.', links: [{ label: 'Ver cursos y normas', href: href('capac') }] },
         { title: 'Consultoría', desc: 'Programas internos de protección civil, dictamen estructural y eléctrico, dictámenes de gas L.P., estudios de riesgo, estudios HAZOP y atención a inspecciones de la STPS.', links: [
           { label: 'Consultoría en Protección Civil', href: href('consPC') }, { label: 'Consultoría STPS', href: href('consSTPS') }] }
@@ -1628,7 +1689,7 @@ class Component extends DCLogic {
 
       fuegoChips: FUEGOS.map(f => {
         const on = s.fuego === f.k;
-        return { label: f.label, desc: f.desc, on, pick: () => this.setState({ fuego: f.k }), bg: on ? '#CE1B1B' : '#1A1E22', bd: on ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.14)', color: on ? '#fff' : '#F5F6F7', sub: on ? '#FFE3E3' : '#9AA3AD' };
+        return { label: f.k === 'Todos' ? (NUM[AGENTES.length] || AGENTES.length) + ' agentes' : f.label, desc: f.desc, on, pick: () => this.setState({ fuego: f.k }), bg: on ? '#CE1B1B' : '#1A1E22', bd: on ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.14)', color: on ? '#fff' : '#F5F6F7', sub: on ? '#FFE3E3' : '#9AA3AD' };
       }),
       agentes: AGENTES.filter(a => s.fuego === 'Todos' || a.clases.indexOf(s.fuego) > -1).map(a => {
         const name = 'Extintor ' + a.name;
@@ -1644,23 +1705,22 @@ class Component extends DCLogic {
         { name: 'PQS', uso: 'Polvo químico seco para fuego A, B y C.' },
         { name: 'CO₂', uso: 'Tableros y equipo electrónico, sin residuo.' },
         { name: 'Agua', uso: 'Sólidos ordinarios: papel, madera y textil.' },
-        { name: 'Agua con espuma AFFF', uso: 'Agua ligera para líquidos inflamables.' },
+        { name: 'Agua con espuma AFFF', uso: 'Agua ligera para líquidos y sólidos inflamables y combustibles.' },
         { name: 'Clase K', uso: 'Grasas y aceites de cocina industrial.' },
         { name: 'Agente limpio HFC-236-A', uso: 'Sitios de cómputo y salas de control.' },
         { name: 'Clase D', uso: 'Metales combustibles en taller y fundición.' },
         { name: 'F-500', uso: 'Baterías de litio y montacargas eléctricos.' }
       ],
       pasosRecarga: [
-        { n: '01', title: 'Recepción y diagnóstico', desc: 'Revisión de cilindro, válvula y vigencia; se define si procede recarga o mantenimiento mayor.' },
-        { n: '02', title: 'Mantenimiento y recarga', desc: 'Despresurizado, limpieza interior, reemplazo de componentes y carga con agente certificado.' },
+        { n: '01', title: 'Recepción y diagnóstico', desc: 'Revisión de cilindro, válvula y vigencia; se define si procede recarga, mantenimiento, cambio de refacciones o baja del equipo.' },
+        { n: '02', title: 'Mantenimiento y recarga', desc: 'Descarga del agente vencido, limpieza del cilindro y de la válvula interior, reemplazo de componentes cuando aplica y carga del agente extinguidor nuevo.' },
         { n: '03', title: 'Prueba y verificación', desc: 'Prueba hidrostática cuando aplica y verificación de hermeticidad conforme a la NOM-154.' },
-        { n: '04', title: 'Entrega con garantía', desc: 'Etiqueta de servicio con fecha, siguiente vencimiento y garantía por escrito.' }
+        { n: '04', title: 'Entrega con garantía', desc: 'Collarín con holograma y etiqueta de servicio con fecha de recarga y de vencimiento.' }
       ],
       programa: [
         'Inventario de sus equipos con ubicación y fecha de vencimiento',
         'Aviso anticipado antes de que venza la carga',
-        'Visita programada para no detener la operación',
-        'Expediente listo para presentar en inspección'
+        'Visita programada para no detener la operación'
       ],
       pendientesRecarga: [
         { label: 'Tiempo de recarga', valor: p.tiempoEntrega || 'Por confirmar con el cliente' },
@@ -1688,20 +1748,45 @@ class Component extends DCLogic {
       query: s.query, onQuery: e => this.setState({ query: e.target.value }),
 
       telefonos: [
-        { num: '443 209 6241', href: 'tel:+524432096241', nota: 'WhatsApp · atención principal', color: '#25D366', bd: '#25D366' },
+        { num: '443 445 0138', href: 'tel:+524434450138', nota: 'Atención a clientes y cotizaciones · WhatsApp', color: '#25D366', bd: '#25D366' },
         { num: '443 320 7106', href: 'tel:+524433207106', nota: 'Oficina', color: '#C6CDD4', bd: 'rgba(255,255,255,.2)' },
-        { num: '443 445 0138', href: 'tel:+524434450138', nota: 'Oficina', color: '#C6CDD4', bd: 'rgba(255,255,255,.2)' }
+        { num: '443 209 6241', href: 'tel:+524432096241', nota: 'Oficina', color: '#C6CDD4', bd: 'rgba(255,255,255,.2)' }
       ],
       sent: s.sent, onSubmit: e => { e.preventDefault(); this.setState({ sent: true }); },
 
       footerCols: [
-        { title: 'Productos y servicios', links: [{ label: 'Extintores y recargas', href: href('ext') }, { label: 'Recargas y mantenimiento', href: href('recargas') }, { label: 'Sistemas contra incendio', href: href('sistemas') }, { label: 'EPP y seguridad industrial', href: href('epp') }] },
+        { title: 'Productos', links: [{ label: 'Extintores nuevos', href: href('ext') }, { label: 'Recargas y mantenimiento', href: href('recargas') }, { label: 'Sistemas contra incendio', href: href('sistemas') }, { label: 'EPP y seguridad industrial', href: href('epp') }, { label: 'Equipo de bombero', href: href('bombero') }] },
         { title: 'Servicios', links: [{ label: 'Capacitaciones', href: href('capac') }, { label: 'Consultoría en Protección Civil', href: href('consPC') }, { label: 'Consultoría STPS', href: href('consSTPS') }] },
         { title: 'Empresa', links: [{ label: 'Nosotros', href: href('nosotros') }, { label: 'Contacto', href: href('contacto') }] }
       ]
     };
   }
 }
+</script>
+<script>
+/* Aparición al desplazar. Si algo falla, todo queda visible. */
+(function(){
+  try{
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('pq-on'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.02 });
+    function revisar(){
+      var ss = document.querySelectorAll('main section:not([data-pq])');
+      for (var i=0;i<ss.length;i++){
+        ss[i].setAttribute('data-pq','1');
+        if (ss[i].getBoundingClientRect().top < innerHeight*0.9) continue;
+        ss[i].classList.add('pq-rev'); io.observe(ss[i]);
+      }
+    }
+    new MutationObserver(revisar).observe(document.body,{childList:true,subtree:true});
+    revisar();
+    setTimeout(function(){
+      var r=document.querySelectorAll('.pq-rev:not(.pq-on)');
+      for (var i=0;i<r.length;i++) r[i].classList.add('pq-on');
+    }, 4000);
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
